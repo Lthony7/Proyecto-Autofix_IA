@@ -11,8 +11,8 @@ services:
       php artisan octane:install --server=roadrunner --force
     startCommand: |
       export RR_HTTP_ADDRESS=0.0.0.0:${PORT:-8000}
-      php artisan db:schema:prepare --ansi
-      php artisan migrate --force --ansi
+      php artisan db:schema:prepare --ansi || true
+      php artisan migrate --force --ansi || true
       exec php artisan octane:start --host=0.0.0.0 --port=${PORT:-8000}
     envVars:
       - key: APP_ENV
