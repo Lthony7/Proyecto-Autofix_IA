@@ -7,4 +7,4 @@ cmds = [
 ]
 
 [start]
-cmd = "export RR_HTTP_ADDRESS=0.0.0.0:${PORT:-8000} && php artisan db:schema:prepare --ansi || true && php artisan migrate --force --ansi || true && exec php artisan octane:start --host=0.0.0.0 --port=${PORT:-8000}"
+cmd = "export RR_HTTP_ADDRESS=0.0.0.0:${PORT:-8000} && exec php artisan octane:start --host=0.0.0.0 --port=${PORT:-8000}"
