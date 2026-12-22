@@ -1,0 +1,349 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+@source '../js/**/*.vue';
+
+@theme static {
+  --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+
+  /* Zinc (Neutral) - OKLCH format */
+  --color-zinc-50: oklch(98% 0 0);
+  --color-zinc-100: oklch(96% 0 0);
+  --color-zinc-200: oklch(92% 0 0);
+  --color-zinc-300: oklch(84% 0 0);
+  --color-zinc-400: oklch(68% 0 0);
+  --color-zinc-500: oklch(52% 0 0);
+  --color-zinc-600: oklch(42% 0 0);
+  --color-zinc-700: oklch(35% 0 0);
+  --color-zinc-800: oklch(27% 0 0);
+  --color-zinc-900: oklch(20% 0 0);
+  --color-zinc-950: oklch(13% 0 0);
+
+  /* Green (Primary) - OKLCH format */
+  --color-green-50: oklch(97% 0.05 155);
+  --color-green-100: oklch(95% 0.08 155);
+  --color-green-200: oklch(90% 0.12 155);
+  --color-green-300: oklch(85% 0.16 155);
+  --color-green-400: oklch(78% 0.20 155);
+  --color-green-500: oklch(68% 0.18 155);
+  --color-green-600: oklch(58% 0.16 155);
+  --color-green-700: oklch(48% 0.13 155);
+  --color-green-800: oklch(40% 0.10 155);
+  --color-green-900: oklch(35% 0.08 155);
+  --color-green-950: oklch(22% 0.05 155);
+
+  /* Blue - OKLCH format */
+  --color-blue-50: oklch(97% 0.01 240);
+  --color-blue-100: oklch(94% 0.03 240);
+  --color-blue-200: oklch(88% 0.06 240);
+  --color-blue-300: oklch(78% 0.11 240);
+  --color-blue-400: oklch(68% 0.16 245);
+  --color-blue-500: oklch(58% 0.20 250);
+  --color-blue-600: oklch(50% 0.21 255);
+  --color-blue-700: oklch(45% 0.20 260);
+  --color-blue-800: oklch(40% 0.17 260);
+  --color-blue-900: oklch(35% 0.14 265);
+  --color-blue-950: oklch(23% 0.09 265);
+
+  /* Emerald - OKLCH format */
+  --color-emerald-50: oklch(96% 0.03 160);
+  --color-emerald-100: oklch(93% 0.07 160);
+  --color-emerald-200: oklch(87% 0.12 160);
+  --color-emerald-300: oklch(80% 0.15 162);
+  --color-emerald-400: oklch(72% 0.17 165);
+  --color-emerald-500: oklch(64% 0.16 165);
+  --color-emerald-600: oklch(54% 0.14 165);
+  --color-emerald-700: oklch(46% 0.12 165);
+  --color-emerald-800: oklch(39% 0.10 165);
+  --color-emerald-900: oklch(34% 0.08 165);
+  --color-emerald-950: oklch(22% 0.05 165);
+
+  /* Purple - OKLCH format */
+  --color-purple-50: oklch(97% 0.01 300);
+  --color-purple-100: oklch(95% 0.03 300);
+  --color-purple-200: oklch(90% 0.06 300);
+  --color-purple-300: oklch(83% 0.11 300);
+  --color-purple-400: oklch(72% 0.17 295);
+  --color-purple-500: oklch(60% 0.22 290);
+  --color-purple-600: oklch(52% 0.24 285);
+  --color-purple-700: oklch(45% 0.22 285);
+  --color-purple-800: oklch(38% 0.18 285);
+  --color-purple-900: oklch(32% 0.14 285);
+  --color-purple-950: oklch(21% 0.09 285);
+
+  /* Red - OKLCH format */
+  --color-red-50: oklch(97% 0.02 20);
+  --color-red-100: oklch(95% 0.04 20);
+  --color-red-200: oklch(90% 0.08 20);
+  --color-red-300: oklch(85% 0.12 20);
+  --color-red-400: oklch(70% 0.18 20);
+  --color-red-500: oklch(63% 0.22 25);
+  --color-red-600: oklch(55% 0.22 25);
+  --color-red-700: oklch(47% 0.20 25);
+  --color-red-800: oklch(42% 0.17 25);
+  --color-red-900: oklch(38% 0.14 25);
+  --color-red-950: oklch(22% 0.09 25);
+
+  /* Orange - OKLCH format */
+  --color-orange-50: oklch(97% 0.02 60);
+  --color-orange-100: oklch(95% 0.04 60);
+  --color-orange-200: oklch(90% 0.08 60);
+  --color-orange-300: oklch(82% 0.12 60);
+  --color-orange-400: oklch(74% 0.16 55);
+  --color-orange-500: oklch(68% 0.19 50);
+  --color-orange-600: oklch(60% 0.21 45);
+  --color-orange-700: oklch(52% 0.19 45);
+  --color-orange-800: oklch(45% 0.15 45);
+  --color-orange-900: oklch(40% 0.12 45);
+  --color-orange-950: oklch(25% 0.08 45);
+}
+
+/* Primary color for Light mode */
+:root {
+  --ui-primary: var(--color-green-500);
+  --ui-secondary: var(--color-blue-500);
+}
+
+/* Primary color for Dark mode */
+.dark {
+  --ui-primary: var(--color-green-400);
+  --ui-secondary: var(--color-blue-400);
+}
+
+@import '@nuxt/ui';
+
+/* Ensure full height for the app */
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background:
+    radial-gradient(circle at 82% 8%, color-mix(in srgb, var(--ui-primary) 7%, transparent), transparent 28rem),
+    var(--ui-bg);
+  font-feature-settings: 'tnum' 1, 'ss01' 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ui-primary) 28%, transparent);
+  color: var(--ui-text-highlighted);
+}
+
+* {
+  scrollbar-color: color-mix(in srgb, var(--ui-primary) 35%, var(--ui-border)) transparent;
+  scrollbar-width: thin;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  z-index: 100;
+  padding: .65rem 1rem;
+  border-radius: .5rem;
+  background: var(--ui-bg);
+  color: var(--ui-text-highlighted);
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Shared visual language for every authenticated module. */
+.app-content > [data-slot='root'] > [data-slot='body'] {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--ui-primary) 3.5%, transparent), transparent 24rem),
+    linear-gradient(90deg, color-mix(in srgb, var(--ui-border) 20%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--ui-border) 16%, transparent) 1px, transparent 1px);
+  background-size: auto, 36px 36px, 36px 36px;
+}
+
+.app-content > [data-slot='root'] > [data-slot='body'] > .mx-auto {
+  width: 100%;
+  max-width: none !important;
+  margin-inline: auto;
+}
+
+.app-content > [data-slot='root'] > [data-slot='body'] > * {
+  animation: module-reveal 360ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.app-content > [data-slot='root'] > [data-slot='body'] > :nth-child(2) { animation-delay: 40ms; }
+.app-content > [data-slot='root'] > [data-slot='body'] > :nth-child(3) { animation-delay: 80ms; }
+.app-content > [data-slot='root'] > [data-slot='body'] > :nth-child(n+4) { animation-delay: 110ms; }
+
+.app-content > [data-slot='root']:has(> [data-slot='body']) {
+  overflow: hidden;
+  height: 100svh;
+  border-radius: 1rem;
+  border-color: color-mix(in srgb, var(--ui-border) 88%, var(--ui-primary));
+  background: color-mix(in srgb, var(--ui-bg) 91%, transparent);
+  box-shadow: 0 12px 35px -28px color-mix(in srgb, var(--ui-primary) 55%, black);
+  backdrop-filter: blur(10px);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.app-content > [data-slot='root']:has(> [data-slot='body']) > [data-slot='body'] {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.app-content > [data-slot='root']:has(> [data-slot='body']) > [data-slot='body'] > * {
+  flex-shrink: 0;
+}
+
+.app-content [data-slot='root']:has(> [data-slot='header']):has(> [data-slot='body']):hover {
+  border-color: color-mix(in srgb, var(--ui-primary) 25%, var(--ui-border));
+  box-shadow: 0 16px 42px -30px color-mix(in srgb, var(--ui-primary) 70%, black);
+}
+
+.app-content [data-slot='root'] > [data-slot='header'] + [data-slot='body'] {
+  position: relative;
+}
+
+.app-content [data-slot='root'] > [data-slot='header'] {
+  position: relative;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ui-primary) 7%, transparent), transparent 65%);
+}
+
+.app-content [data-slot='root'] > [data-slot='header']::before {
+  position: absolute;
+  inset-block: .9rem;
+  left: 0;
+  width: 2px;
+  content: '';
+  border-radius: 999px;
+  background: var(--ui-primary);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ui-primary) 70%, transparent);
+}
+
+.app-content > [data-slot='root'] > [data-slot='body'] > form {
+  border: 1px solid color-mix(in srgb, var(--ui-border) 88%, var(--ui-primary));
+  border-radius: .9rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ui-bg) 94%, transparent), color-mix(in srgb, var(--ui-primary) 3%, var(--ui-bg)));
+  padding: 1rem;
+  box-shadow: 0 10px 28px -28px black;
+}
+
+.app-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ui-bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.app-content thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid color-mix(in srgb, var(--ui-primary) 16%, var(--ui-border));
+  background: color-mix(in srgb, var(--ui-bg-elevated) 94%, var(--ui-primary));
+  color: var(--ui-text-muted);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.app-content tbody td {
+  border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 75%, transparent);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.app-content tbody tr:last-child td { border-bottom: 0; }
+
+.app-content tbody tr:not(:has(td[colspan])):hover td {
+  background: color-mix(in srgb, var(--ui-primary) 5%, var(--ui-bg));
+}
+
+.app-content tbody tr:not(:has(td[colspan])) td:first-child {
+  border-left: 2px solid transparent;
+}
+
+.app-content tbody tr:not(:has(td[colspan])):hover td:first-child {
+  border-left-color: var(--ui-primary);
+}
+
+.app-content ul[class~='divide-y'],
+.app-content div[class~='divide-y'] {
+  border-color: color-mix(in srgb, var(--ui-border) 88%, var(--ui-primary));
+  background: color-mix(in srgb, var(--ui-bg) 91%, transparent);
+  box-shadow: 0 14px 36px -34px black;
+  backdrop-filter: blur(8px);
+}
+
+.app-content ul[class~='divide-y'] > li,
+.app-content div[class~='divide-y'] > article {
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.app-content ul[class~='divide-y'] > li:hover,
+.app-content div[class~='divide-y'] > article:hover {
+  background: color-mix(in srgb, var(--ui-primary) 4.5%, var(--ui-bg));
+}
+
+.module-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ui-primary) 20%, var(--ui-border));
+  border-radius: 1rem;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--ui-primary) 13%, var(--ui-bg)), color-mix(in srgb, var(--ui-bg) 95%, transparent) 62%);
+  box-shadow: 0 18px 50px -38px color-mix(in srgb, var(--ui-primary) 80%, black);
+}
+
+.module-hero::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: repeating-linear-gradient(-22deg, transparent 0 28px, color-mix(in srgb, var(--ui-primary) 8%, transparent) 29px 30px, transparent 31px 58px);
+  mask-image: linear-gradient(to left, black, transparent 70%);
+  pointer-events: none;
+}
+
+.metric-tile {
+  position: relative;
+  overflow: hidden;
+  min-height: 7.5rem;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 85%, var(--ui-primary));
+  border-radius: .9rem;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ui-bg) 94%, transparent), color-mix(in srgb, var(--ui-primary) 4%, var(--ui-bg)));
+  box-shadow: 0 12px 32px -30px black;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.metric-tile:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--ui-primary) 28%, var(--ui-border));
+  box-shadow: 0 18px 38px -30px color-mix(in srgb, var(--ui-primary) 65%, black);
+}
+
+@keyframes module-reveal {
+  from { opacity: 0; transform: translateY(.45rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-content > [data-slot='root'] > [data-slot='body'] > * { animation: none; }
+  .metric-tile { transition: none; }
+}
